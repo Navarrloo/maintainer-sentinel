@@ -1,0 +1,48 @@
+name: Feature request
+description: Suggest a practical improvement.
+title: "feat: "
+labels: ["feature"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What maintainer workflow would this improve?
+      placeholder: Maintainers need a way to tune which missing files are warnings versus failures.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Describe the behavior you would like.
+      placeholder: Add a local config file with rule severity overrides.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CLI
+        - GitHub Action
+        - JSON output
+        - Documentation
+        - Tests
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+  - type: textarea
+    id: examples
+    attributes:
+      label: Example usage
+      description: Show the command, config, output, or workflow you imagine.
+      render: shell
+    validations:
+      required: false
