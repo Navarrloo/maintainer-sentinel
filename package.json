@@ -1,0 +1,39 @@
+{
+  "name": "maintainer-sentinel",
+  "version": "0.1.0",
+  "description": "A lightweight TypeScript CLI and GitHub Action for open-source repository maintenance checks.",
+  "type": "module",
+  "bin": {
+    "maintainer-sentinel": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "action.yml",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "CODE_OF_CONDUCT.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": ["open-source", "maintenance", "github-action", "cli", "triage"],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/node": "^20.17.10",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.8"
+  }
+}
