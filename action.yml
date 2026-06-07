@@ -1,0 +1,38 @@
+name: Maintainer Sentinel
+description: Run deterministic open-source maintenance checks in CI.
+author: maintainer-sentinel contributors
+inputs:
+  mode:
+    description: Check mode to run: doctor, triage, pr-check, or changelog.
+    required: false
+    default: doctor
+  json:
+    description: Emit JSON output.
+    required: false
+    default: "false"
+  fail-on-error:
+    description: Fail the workflow when the selected mode returns an error.
+    required: false
+    default: "true"
+  title:
+    description: Issue or pull request title for triage and pr-check modes.
+    required: false
+  body:
+    description: Issue or pull request body for triage and pr-check modes.
+    required: false
+  file:
+    description: Markdown issue file for triage mode.
+    required: false
+  changed-files:
+    description: Comma-separated changed files for pr-check mode.
+    required: false
+  from:
+    description: Starting git ref for changelog mode.
+    required: false
+  to:
+    description: Ending git ref for changelog mode.
+    required: false
+    default: HEAD
+runs:
+  using: node20
+  main: dist/action.js
